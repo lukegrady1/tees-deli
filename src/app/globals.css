@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   TEE's Deli & Catering — design tokens
+   Catering-first × Fresh & Fast. Warm cream canvas, tomato action,
+   forest trust. Bricolage Grotesque display + Hanken Grotesk body.
+---------------------------------------------------------------------------- */
+
+@theme {
+  /* Brand palette */
+  --color-cream: #fcfbf7;
+  --color-ink: #16130f;
+  --color-tomato: #e63a2e;
+  --color-tomato-deep: #c42a20;
+  --color-forest: #1b3a34;
+  --color-forest-deep: #112621;
+  --color-green: #2e7d4f;
+  --color-yellow: #f2b705;
+  --color-card: #ffffff;
+  --color-muted: #5a554d;
+  --color-line: #e9e4d8;
+
+  /* Typefaces (wired through next/font in layout.tsx) */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid display scale — major-third-ish, mobile-first */
+  --text-display: clamp(2.75rem, 9vw, 5.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-h1: clamp(2.25rem, 6.5vw, 4rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.025em;
+
+  --text-h2: clamp(1.75rem, 4.5vw, 2.85rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.02em;
+
+  --text-h3: clamp(1.3rem, 3vw, 1.6rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.01em;
+
+  /* Easing + container */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgba(22, 19, 15, 0.04), 0 12px 32px -12px rgba(22, 19, 15, 0.18);
+  --shadow-lift: 0 2px 4px rgba(22, 19, 15, 0.06), 0 24px 48px -16px rgba(22, 19, 15, 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv01";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, on-brand focus ring everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-tomato);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-yellow);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  /* Warm paper grain — subtle atmosphere, never sterile white */
+  .bg-grain {
+    background-image: radial-gradient(rgba(22, 19, 15, 0.025) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Respect reduced-motion globally as a safety net; components also guard via JS */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
